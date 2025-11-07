@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mb-3">
+  <h5 class="mb-3">Subir CV para ranking</h5>
+  <form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Postulante</label>
+      <input name="postulante" class="form-control" placeholder="Nombre completo" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Archivo CV (PDF o .txt)</label>
+      <input type="file" name="archivo" accept=".pdf,.txt" class="form-control" required>
+    </div>
+    <div class="col-md-12">
+      <button class="btn btn-primary">Subir y Evaluar</button>
+    </div>
+  </form>
+</div>
+
+<div class="card p-3">
+  <h6 class="mb-3">Ranking reciente (mayor score combinado primero)</h6>
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Postulante</th>
+        <th>Etiqueta</th>
+        <th>Score Final</th>
+        <th>Score ML</th>
+        <th>Score Reglas</th>
+        <th>Skills Detectadas</th>
+        <th>Archivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in cvs %}
+      <tr>
+        <td>{{ r["id"] }}</td>
+        <td>{{ r["postulante"] }}</td>
+        <td>
+          {% if r["etiqueta"] == "Apto" %}
+            <span class="badge text-bg-success">Apto</span>
+          {% else %}
+            <span class="badge text-bg-secondary">No Apto</span>
+          {% endif %}
+        </td>
+        <td>{{ "%.2f"|format(r["score"] or 0) }}</td>
+        <td>{{ "%.2f"|format(r["score_ml"] or 0) }}</td>
+        <td>{{ "%.2f"|format(r["score_rules"] or 0) }}</td>
+        <td>{{ r["skills"] }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('download_file', path=r['archivo_path']) }}">Ver</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="text-center">Sin CVs cargados aún.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

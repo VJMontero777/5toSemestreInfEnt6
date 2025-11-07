@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card p-3">
+      <h6>Métricas del sistema</h6>
+      <ul class="mb-0">
+        <li>Total de trámites: <strong>{{m["total_tramites"]}}</strong></li>
+        <li>Alta: <strong>{{m["alta"]}}</strong> | Media: <strong>{{m["media"]}}</strong> | Baja: <strong>{{m["baja"]}}</strong></li>
+        <li>Notificaciones enviadas: <strong>{{m["notifs"]}}</strong></li>
+        <li>CVs evaluados: <strong>{{m["cvs"]}}</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3">
+      <h6>Exportar</h6>
+      <a class="btn btn-outline-primary" href="/export/tramites">Descargar CSV de trámites</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

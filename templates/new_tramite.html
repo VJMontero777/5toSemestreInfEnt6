@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h5 class="mb-3">Nuevo Trámite</h5>
+  <form method="post" enctype="multipart/form-data">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Ciudadano</label>
+        <input name="ciudadano" class="form-control" placeholder="Nombres y apellidos" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Tipo</label>
+        <select name="tipo" class="form-select" required>
+          <option>Tributos</option>
+          <option>Licencia Funcionamiento</option>
+          <option>Obras Privadas</option>
+          <option>Mesa de Partes</option>
+          <option>Transporte</option>
+          <option>Otros</option>
+        </select>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label">Descripción (si no sube archivo)</label>
+        <textarea name="descripcion" class="form-control" rows="3" placeholder="Breve descripción del trámite"></textarea>
+      </div>
+      <div class="col-md-8">
+        <label class="form-label">Archivo (PDF o .txt) opcional</label>
+        <input type="file" name="archivo" accept=".pdf,.txt" class="form-control">
+      </div>
+      <div class="col-md-4 align-self-end">
+        <button class="btn btn-primary w-100">Registrar y Priorizar</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

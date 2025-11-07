@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12">
+    <div class="card p-3">
+      <h5 class="mb-3">Bandeja de trámites (con prioridad ML)</h5>
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID</th><th>Ciudadano</th><th>Tipo</th><th>Prioridad</th><th>Score</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in tramites %}
+          <tr>
+            <td>{{t["id"]}}</td>
+            <td>{{t["ciudadano"]}}</td>
+            <td>{{t["tipo"]}}</td>
+            <td>
+              {% if t["prioridad_pred"]=="Alta" %}
+                <span class="badge text-bg-danger">Alta</span>
+              {% elif t["prioridad_pred"]=="Media" %}
+                <span class="badge text-bg-warning">Media</span>
+              {% else %}
+                <span class="badge text-bg-success">Baja</span>
+              {% endif %}
+            </td>
+            <td>{{"%.2f"|format(t["score"] or 0)}}</td>
+            <td><span class="badge text-bg-primary">{{t["estado"]}}</span></td>
+            <td class="d-flex gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('download_file', path=t['archivo_path']) }}">Ver</a>
+              <button class="btn btn-sm btn-outline-primary" onclick="changeStatus({{t['id']}})">Estado</button>
+              <button class="btn btn-sm btn-outline-success" onclick="confirmNotify({{t['id']}})">Notificar</button>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7">Sin trámites. Carga uno en “Nuevo Trámite”.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

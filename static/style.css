@@ -1,0 +1,6 @@
+body { background:#f6f8fb; }
+.navbar { background:#0d6efd; }
+.card { border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+.badge { font-size:.85rem; }
+.table thead th { background:#eef3ff; }
+footer { font-size:.9rem; color:#666; }

@@ -1,0 +1,55 @@
+1. Funciones en JavaScript
+Definición de funciones con function.
+Parámetros y valores de retorno.
+Funciones anónimas y funciones de flecha (=>).
+Ámbito de variables (scope) y return.
+
+2. Arrays y Métodos de Arrays
+Declaración y acceso a elementos (array[index]).
+Métodos principales:
+push(), pop(), shift(), unshift().
+splice(), slice().
+map(), filter(), reduce(), forEach().
+includes(), indexOf(), find(), some(), every().
+
+3. Objetos en JavaScript
+Definición y uso de objetos ({ clave: valor }).
+Acceder y modificar propiedades (objeto.propiedad, objeto["propiedad"]).
+Métodos en objetos (this).
+Recorrer objetos con for...in.
+
+
+4. Manipulación del DOM (Document Object Model)
+¿Qué es el DOM y cómo interactuar con él?
+Selección de elementos:
+getElementById(), getElementsByClassName(), getElementsByTagName().
+querySelector(), querySelectorAll().
+Modificación de elementos:
+innerHTML, textContent.
+style (cambiar estilos CSS desde JS).
+classList.add(), classList.remove().
+Creación y eliminación de elementos:
+createElement(), appendChild(), removeChild().
+
+5. Eventos en JavaScript
+¿Qué son los eventos y cómo manejarlos?
+Eventos comunes (click, mouseover, keydown, keyup).
+Métodos para manejar eventos:
+addEventListener().
+removeEventListener().
+
+6. JSON y Almacenamiento en el Navegador
+Introducción a JSON (stringify() y parse()).
+localStorage y sessionStorage:
+Guardar y obtener datos (setItem(), getItem(), removeItem()).
+
+7. Introducción a Promesas y Asincronía
+Concepto de asincronía en JS.
+Introducción a setTimeout() y setInterval().
+Promesas en JavaScript (new Promise(), .then(), .catch()).
+async y await.
+
+8. Buenas Prácticas y Depuración
+Uso de console.log() para depuración.
+Errores comunes y cómo evitarlos.
+Uso de comentarios (// y /* */).
